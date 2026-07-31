@@ -1,0 +1,962 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', 'Segoe UI', sans-serif;
+    background: linear-gradient(145deg, #FFF9EF 0%, #FEF3E4 100%);
+}
+
+/* Контейнер с фоном */
+.hero {
+    background-image: url('/static/coffee_app/img/фон2.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+/* Затемнение */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.6) 100%);
+}
+
+/* ===== НАВИГАЦИОННОЕ МЕНЮ (вверху) ===== */
+.zagolowok {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 20px 50px;
+    /* ИЗМЕНЕНО: более глубокий, но прозрачный кофейный фон */
+    background: #3E2A23;
+    opacity: 0.85;
+    backdrop-filter: blur(2px);
+    border-bottom: 1px solid rgba(255, 215, 180, 0.3);
+}
+
+.zagolowok ul {
+    list-style: none;
+    display: flex;
+    justify-content: flex-end;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.zagolowok ul li a {
+    text-decoration: none;
+    color: #FEF0E0;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    padding: 8px 0;
+    position: relative;
+}
+
+.zagolowok ul li a:hover::after {
+    width: 100%;
+}
+
+.zagolowok ul li a:hover {
+    color: #E7B87B;
+}
+
+/* Контейнер с текстом */
+.content {
+    position: relative;
+    color: white;
+    text-align: right;
+    max-width: 50%;
+    padding: 50px;
+    margin-right: 8%;
+    z-index: 1;
+}
+
+/* Основной заголовок */
+.content h1 {
+    font-size: 4.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    letter-spacing: 3px;
+    animation: slideInLeft 0.8s ease-out;
+}
+
+/* Подзаголовок */
+.content p {
+    font-size: 1.2rem;
+    font-weight: 300;
+    margin-bottom: 35px;
+    line-height: 1.6;
+    text-shadow: 1px 1px 8px rgba(0, 0, 0, 0.3);
+    animation: slideInRight 0.8s ease-out;
+}
+
+/* Группа кнопок */
+.buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    animation: fadeInUp 1s ease-out 0.3s both;
+}
+
+/* Кнопки */
+.btn {
+    display: inline-block;
+    padding: 12px 32px;
+    font-size: 1rem;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+    color: white;
+    background: transparent;
+    border: 2px solid #382822;
+    border-radius: 50px;
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: all 0.4s ease;
+    cursor: pointer;
+}
+
+.btn-primary {
+ background: #805746;
+    color: #2C1810;
+}
+
+.btn-primary:hover {
+    background: #D4B48C;
+    border-color: #D4B48C;
+    box-shadow: 0 10px 25px rgba(199, 161, 122, 0.3);
+}
+
+.btn-outline {
+    border-color: white;
+}
+
+.btn-outline:hover {
+    background: white;
+    color: #2C1810;
+    box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
+}
+
+/* Анимации */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+hr {
+    margin-top: 30px;
+    border: 1px solid #D9B48B;
+    width: 900px;
+    margin: 40px auto 0 auto;
+}
+
+/*О нас */
+.about_us {
+    width: 100%;
+    display: flex;
+    padding: 90px;
+    gap: 20px;
+    /* ИЗМЕНЕНО: фон секции О нас – мягкий персиково-ванильный */
+    background: #FFF6ED;
+}
+
+.about_text h1 {
+    font-size: 2.5rem;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+    border-left: 6px solid #D99E5C;
+    padding-left: 1.2rem;
+    margin-bottom: 1rem;
+    color: #3b2a1f;
+}
+
+.about_text h2 {
+    font-size: 1.7rem;
+    font-weight: 400;
+    margin: 1.5rem 0 0.6rem 0;
+    color: #B56A2E;
+    border-bottom: 1px solid #EADBCE;
+    padding-bottom: 0.3rem;
+}
+
+.about_text p {
+    font-size: 1.05rem;
+    margin-bottom: 1rem;
+    color: #2f2a24;
+}
+
+/* Текст - бегущая строка */
+.text_new {
+    /* ИЗМЕНЕНО: благородный шоколадный фон */
+    background: #4C342A;
+    color: #FCEEDB;
+    font-size: 1rem;
+    padding: 20px 0;
+    font-weight: 400;
+    overflow: hidden;
+    white-space: nowrap;
+    width: 100%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Меню тексты */
+.allmenu {
+    /* ИЗМЕНЕНО: фон в тон общей гаммы */
+    background: #FDF3E8;
+    padding: 20px 0;
+    border-bottom: 1px solid #EAD4C0;
+    border-top: 1px solid #EAD4C0;
+}
+
+.allmenu ul {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    list-style: none;
+}
+
+.allmenu ul li a {
+    text-decoration: none;
+    color: #4a3729;
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 8px 12px;
+    transition: 0.3s;
+    border-radius: 30px;
+}
+
+.allmenu ul li a:hover {
+    background: #D6A16E;
+    color: white;
+}
+
+
+/* --- Стили для заголовка раздела Кофе --- */
+.coffee-showcase {
+    /* ИЗМЕНЕНО: легкий градиент для воздушности */
+    background: linear-gradient(120deg, #FDF4E9 0%, #FEFAF5 100%);
+    margin-top: 20px;
+    padding-top: 10px;
+}
+
+/* Заголовок блока */
+.coffee-showcase__header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 30px;
+    padding: 0 20px;
+}
+
+.coffee-showcase__subtitle {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #C4874A;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 10px;
+
+}
+
+.coffee-showcase__title {
+    font-size: 3rem;
+    color: #3E2C21;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.coffee-showcase__divider {
+    width: 60px;
+    height: 3px;
+    background-color: #D6A16E;
+    margin: 0 auto 20px;
+}
+
+.coffee-showcase__description {
+    color: #6E4E36;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+/* Кофе */
+.swiper {
+    width: 1000px;
+    height: 100%;
+
+}
+
+.swiper-slide {
+    text-align: center;
+    font-size: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.swiper-slide img {
+    width: 50%;
+    object-fit: cover;
+}
+
+.swiper-button-next,
+.swiper-button-prev {
+    width: 40px;
+    height: 40px;
+}
+
+.Main_menu_swiper {
+    width: 100vw;
+    max-width: 100%;
+    padding: 10px 10px;
+    /* ИЗМЕНЕНО: глубокий карамельный фон */
+    background: #5A3F33;
+    position: relative;
+}
+
+.swiper-slide.menu1 {
+    text-align: center;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu1 img {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 3px solid #F0CDA3;
+}
+
+.swiper-button-next:after,
+.swiper-button-prev:after {
+    font-size: 20px;
+    font-weight: bold;
+    color: #F2D9BD;
+}
+
+
+/* Все меню с ценой (основное темное меню) */
+.MainTextPhoto {
+    /* ИЗМЕНЕНО: фон более мягкий антрацитово-кофейный, не такой черный */
+    background: #2F241E;
+}
+
+.MainTextPhoto p {
+    color: #F3E1CD;
+    text-align: center;
+    font-size: 50px;
+    padding-top: 30px;
+    font-style: italic;
+    letter-spacing: 1px;
+}
+
+.Main_menu {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding: 20px 90px;
+}
+
+.menu1 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* ИЗМЕНЕНО: фон карточек насыщенный, но теплый */
+    background: #3F2C23;
+    border-radius: 40px;
+    padding: 25px 20px 25px 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+    height: 100%;
+}
+
+.menu1 p {
+    color: wheat;
+    font-size: 90px;
+}
+
+.menu1 img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #DCAA7A;
+    margin-bottom: 20px;
+}
+
+.menu1 .item-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #F5E2CE;
+    margin: 5px 0 8px 0;
+    text-align: center;
+}
+
+.menu1 .price {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #E7B87B;
+    margin: 5px 0 5px 0;
+    letter-spacing: 1px;
+}
+
+.menu1 .composition {
+    font-size: 0.85rem;
+    color: #DECBB8;
+    text-align: center;
+    margin: 8px 15px 15px 15px;
+    line-height: 1.4;
+    font-style: italic;
+    flex-grow: 1;
+}
+
+.deliver_button {
+    display: flex;
+    gap: 9px;
+    justify-content: center;
+    align-items: center;
+    margin-top: auto;
+    width: 100%;
+}
+
+.buy-btn {
+    background: #DBA16C;
+    border: none;
+    color: #2C1810;
+    font-weight: bold;
+    padding: 8px 18px;
+    border-radius: 40px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    transition: 0.2s;
+}
+
+.buy-btn:hover {
+    background: #EABB8C;
+    transform: scale(0.97);
+}
+
+.quantity {
+    background: #4F382C;
+    border-radius: 30px;
+    padding: 0 5px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.quantity__btn {
+    background: #DBA16C;
+    border: none;
+    width: 30px;
+    height: 30px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 50%;
+    cursor: pointer;
+    color: #2C1810;
+    transition: 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.quantity__input {
+    width: 35px;
+    text-align: center;
+    background: none;
+    border: none;
+    color: #F0DBC8;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.hrclass {
+    margin: 30px auto;
+    padding: 0;
+    width: 90%;
+    border: 1px solid #D6A16E;
+}
+
+/* Блинчики / Сладкие блоки */
+.MainTextPhoto_pancake_and_cheesecake {
+    /* ИЗМЕНЕНО: нежный кремово-сливочный фон */
+    background: linear-gradient(115deg, #FFF6EB 0%, #FFFAF2 100%);
+}
+
+.MainTextPhoto_pancake_and_cheesecake p {
+    color: #B5723C;
+    text-align: center;
+    font-size: 50px;
+    padding-top: 30px;
+    font-style: italic;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.Main_menu_pancake_and_cheesecake {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding: 20px 90px;
+}
+
+.menu1_pancake_and_cheesecake {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 48px;
+    padding: 20px 15px 20px 15px;
+    /* ИЗМЕНЕНО: молочно-бежевый фон, нежный акцент */
+    background: #FFFCF8;
+    border: 1px solid #F0DECC;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.05);
+    height: 100%;
+    position: relative;
+}
+
+.menu1_pancake_and_cheesecake p {
+    color: #BF7D44;
+}
+
+.menu1_pancake_and_cheesecake img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #E2B787;
+    margin-bottom: 20px;
+}
+
+.menu1_pancake_and_cheesecake .item-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: 5px 0 8px 0;
+    text-align: center;
+    color: #5C3A2E;
+}
+
+.menu1_pancake_and_cheesecake .price {
+    font-weight: bold;
+    margin: 5px 0 5px 0;
+    letter-spacing: 1px;
+    color: #D17A32;
+    font-size: 1.6rem;
+}
+
+.menu1_pancake_and_cheesecake .composition {
+    font-size: 0.85rem;
+    text-align: center;
+    margin: 8px 15px 15px 15px;
+    line-height: 1.4;
+    font-style: italic;
+    color: #8B5E44;
+    flex-grow: 1;
+}
+
+.deliver_button2 {
+    display: flex;
+    gap: 9px;
+    margin-top: auto;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.buy-btn2 {
+    border: none;
+    font-weight: bold;
+    padding: 8px 18px;
+    border-radius: 40px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    background: #D4893A;
+    color: white;
+    transition: all 0.3s ease;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.buy-btn2:hover {
+    background: #BF6F28;
+    transform: scale(1.02);
+}
+
+.quantity2 {
+    background: #F4E5D8;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 30px;
+    padding: 0 5px;
+    height: 38px;
+}
+
+.quantity__btn2 {
+    border: none;
+    width: 30px;
+    height: 30px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.2s;
+    background: #D4893A;
+    color: white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.quantity__btn2:hover {
+    background: #b86f2a;
+    transform: scale(1.05);
+}
+
+.quantity__input2 {
+    width: 35px;
+    text-align: center;
+    background: none;
+    border: none;
+    font-weight: bold;
+    font-size: 1rem;
+    color: #5c3a2e;
+}
+
+/* Центрирование блока бронирования */
+.all_bron {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+    padding: 40px 20px;
+    background: #FFF9EF;
+}
+.bron_text_section{
+     color: #3E2C21;
+     text-align: center;
+     padding: 4px;
+
+}
+/* Стили для блока с формой */
+.bron_stol {
+    background: #FFFFFF;
+    border-radius: 30px;
+    padding: 40px 50px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+    border: 1px solid #F0E0D0;
+}
+
+/* Заголовок формы */
+.bron_stol .bron_text {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #3E2C21;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* Группы полей формы */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 500;
+    color: #5C4033;
+    margin-bottom: 5px;
+    font-size: 0.95rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #E8DDD0;
+    border-radius: 12px;
+    font-size: 1rem;
+    background: #FCF8F4;
+    transition: border-color 0.3s ease;
+    color: #3E2C21;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #D6A16E;
+    background: #FFFFFF;
+}
+
+/* Стили для кнопки отправки */
+.btn--primary {
+    background: #805746;
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.btn--primary:hover {
+    background: #D4B48C;
+    color: #2C1810;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(128, 87, 70, 0.3);
+}
+
+.btn--large {
+    padding: 16px 40px;
+}
+/* Акции */
+.promo-section {
+    padding: 60px 20px;
+    background: #FFF6ED;
+}
+
+.promo-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.promo-header h2 {
+    font-size: 2.5rem;
+    color: #3E2C21;
+    margin-bottom: 10px;
+}
+
+.promo-header p {
+    font-size: 1.1rem;
+    color: #6E4E36;
+}
+
+.promo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.promo-card {
+    background: #FFFFFF;
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    border: 1px solid #F0E0D0;
+}
+
+
+.promo-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #D6A16E;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.promo-card h3 {
+    font-size: 1.3rem;
+    color: #3E2C21;
+    margin-bottom: 10px;
+}
+
+.promo-card p {
+    color: #6E4E36;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.promo-date {
+    display: inline-block;
+    background: #F5EDE5;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: #805746;
+    font-weight: 500;
+}
+@keyframes marquee {
+    0% {
+        transform: translateX(100%);
+    }
+
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+/* Адаптивность */
+@media (max-width: 1200px) {
+    .Main_menu {
+        grid-template-columns: 1fr 1fr 1fr;
+        padding: 50px 40px;
+    }
+
+    .Main_menu_pancake_and_cheesecake {
+        grid-template-columns: 1fr 1fr 1fr;
+        padding: 20px 40px;
+    }
+}
+
+@media (max-width: 992px) {
+    .content {
+        max-width: 70%;
+        margin-right: 5%;
+    }
+
+    .content h1 {
+        font-size: 3.5rem;
+    }
+
+    .zagolowok {
+        padding: 15px 30px;
+    }
+
+    .zagolowok ul {
+        gap: 20px;
+        justify-content: center;
+    }
+
+    .Main_menu {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+
+    .Main_menu_pancake_and_cheesecake {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+
+    .about_us {
+        flex-direction: column;
+        padding: 50px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        justify-content: center;
+    }
+
+    .content {
+        max-width: 90%;
+        text-align: center;
+        margin-right: 0;
+        padding: 30px;
+        margin-top: 80px;
+    }
+
+    .buttons {
+        justify-content: center;
+    }
+
+    .content h1 {
+        font-size: 2.5rem;
+    }
+
+    .content p {
+        font-size: 1rem;
+    }
+
+    .btn {
+        padding: 10px 24px;
+        font-size: 0.9rem;
+    }
+
+    .zagolowok ul {
+        gap: 15px;
+    }
+
+    .zagolowok ul li a {
+        font-size: 0.85rem;
+    }
+
+    .Main_menu {
+        grid-template-columns: 1fr;
+        padding: 40px 20px;
+    }
+
+    .Main_menu_pancake_and_cheesecake {
+        grid-template-columns: 1fr;
+        padding: 20px 20px;
+    }
+
+    .about_us {
+        padding: 30px;
+    }
+
+    hr {
+        width: 90%;
+    }
+}

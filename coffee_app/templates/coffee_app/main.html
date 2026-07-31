@@ -1,0 +1,843 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{%static 'coffee_app/css/styles.css'%}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <title>Кофе в моменте</title>
+</head>
+
+<body>
+
+    <div class="hero">
+        <!-- НАВИГАЦИЯ ВВЕРХУ -->
+        <div class="zagolowok">
+            <ul>
+                <li><a href="#about_us">О нас</a></li>
+                <li><a href="#menu">Меню</a></li>
+                <li><a href="#promo">Акции</a></li>
+                <li><a href="#">Контакты</a></li>
+                <li><a href="{% url 'delivery_order' %}">Доставка</a></li>  <!-- ← ТАК -->
+                <li><a href="#">Корзина</a></li>
+            </ul>
+        </div>
+
+        <!-- ОСНОВНОЙ КОНТЕНТ -->
+        <div class="content">
+            <h1>Кофе в моменте</h1>
+            <p>Уютная атмосфера, свежая выпечка<br>и кофе, приготовленный с душой</p>
+            <div class="buttons">
+                <a href="#bron" class="btn btn-primary">Забронировать столик</a>
+                <a href="#menu" class="btn btn-outline">Посмотреть меню</a>
+            </div>
+        </div>
+    </div>
+    <hr>
+    <!-- О нас -->
+    <div class="about_us" id="about_us">
+        <div class="about_text">
+            <h1>О нас</h1>
+            <p>Кофейня «Кофе в моменте» открылась для тех, кто любит хороший кофе и спокойную атмосферу. </p>
+            <h2>Кофе</h2>
+            <p>В меню: эспрессо, американо, капучино, латте,
+                раф. </p>
+            <h2>Еда</h2>
+            <p>Каждый день мы печём свежие круассаны. Готовим завтраки: каши, яичницы, тосты с авокадо, сырники. Днём
+                предлагаем сэндвичи, салаты и супы. </p>
+            <h2>Атмосфера</h2>
+            <p>У нас светлый зал на 30 мест. Есть розетки у каждого второго
+                столика. Бесплатный Wi-Fi. Музыка играет тихо — можно работать и читать.
+            </p>
+        </div>
+        <div class="about_image">
+            <img src="{%static 'coffee_app/img/photo6.jpg'%}">
+        </div>
+    </div>
+    <!-- Текст - бегущая строка -->
+    <div class="text_new">
+        <marquee direction="left">Кофе в моменте — уютная атмосфера и  вкусные круассаны. Ждём
+            вас каждый день с 8:00 до 22:00!</marquee>
+
+    </div>
+
+    <!-- === НОВЫЙ КРАСИВЫЙ ЗАГОЛОВОК ДЛЯ РАЗДЕЛА КОФЕ === -->
+    <div class="coffee-showcase">
+        <div class="coffee-showcase__header">
+            <span class="coffee-showcase__subtitle">Наше меню</span>
+            <div class="coffee-showcase__divider"></div>
+            <p class="coffee-showcase__description">
+                Выберите любимый вкус кофе
+            </p>
+        </div>
+    </div>
+
+    <!-- Кофе  -->
+    <div class="Main_menu_swiper swiper mySwiperMenu" id="menu">
+        <div class="swiper-wrapper">
+            <!-- завтрак 1 -->
+            <div class="swiper-slide menu1">
+                <img src="{%static 'coffee_app/img/эспрессо.jpg'%}" alt="Эспрессо">
+                <div class="item-title">Эспрессо</div>
+                <div class="price">160 ₽</div>
+            </div>
+            <!-- Завтрак 2 -->
+            <div class="swiper-slide menu1">
+                <img src="{%static 'coffee_app/img/капучино.jpg'%}" alt="Капучино">
+                <div class="item-title">Капучино</div>
+                <div class="price">220 ₽</div>
+            </div>
+            <!-- завтрак 3 -->
+            <div class="swiper-slide menu1">
+                <img src="{%static 'coffee_app/img/лавандовый раф.jpg'%}" alt="Лавандовый раф">
+                <div class="item-title">Лавандовый раф</div>
+                <div class="price">250 ₽</div>
+            </div>
+            <!-- завтрак 4 -->
+            <div class="swiper-slide menu1">
+                <img src="{%static 'coffee_app/img/латте.jpg'%}" alt="Латте">
+                <div class="item-title">Латте</div>
+                <div class="price">240 ₽</div>
+            </div>
+            <!-- завтрак 5 (Салаты) -->
+            <div class="swiper-slide menu1">
+                <img src="{%static 'coffee_app/img/амеркано.jpg'%}" alt="Американо">
+                <div class="item-title">Американо</div>
+                <div class="price">150 ₽</div>
+            </div>
+            <!-- завтрак 6 -->
+            <div class="swiper-slide menu1">
+                <img src="{%static 'coffee_app/img/айс латте.png'%}" alt="Айс латте">
+                <div class="item-title">Айс латте</div>
+                <div class="price">250 ₽</div>
+            </div>
+            <!-- завтрак 7 -->
+            <div class="swiper-slide menu1">
+                <img src="{%static 'coffee_app/img/мокачино.jpg'%}" alt="Моккачино">
+                <div class="item-title">Моккачино</div>
+                <div class="price">230 ₽</div>
+            </div>
+            <!-- завтрак 8 -->
+            <div class="swiper-slide menu1">
+                <img src="{%static 'coffee_app/img/гор.jpg'%}" alt="Горячий шоколад">
+                <div class="item-title">Горячий шоколад</div>
+                <div class="price">210 ₽</div>
+            </div>
+                 <!-- завтрак 8 -->
+            <div class="swiper-slide menu1">
+                <img src="{%static 'coffee_app/img/матча.jpg'%}" alt="Матча айс">
+                <div class="item-title">Айс матча</div>
+                <div class="price">220 ₽</div>
+            </div>
+        </div>
+        <!-- Стрелки навигации -->
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+        <!-- Пагинация (точки) -->
+        <div class="swiper-pagination"></div>
+    </div>
+
+
+    <script>
+        var swiperMenu = new Swiper(".mySwiperMenu", {
+            slidesPerView: 4,      // Показываем 4 карточки на экране
+            spaceBetween: 30,
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            mousewheel: true,
+            keyboard: true,
+            breakpoints: {
+                0: { slidesPerView: 1 },
+                600: { slidesPerView: 2 },
+                900: { slidesPerView: 3 },
+                1200: { slidesPerView: 4 }
+            }
+        });
+    </script>
+
+    <!-- Меню -->
+    <div class="allmenu">
+        <ul>
+            <li><a href="#breakfast">Завтраки весь день </a></li>
+            <li><a href="#">Блинчики</a></li>
+            <li><a href="#">Салаты</a></li>
+            <li><a href="#">Основные блюда</a></li>
+            <li><a href="#">Пицца</a></li>
+            <li><a href="#">Супы</a></li>
+            <li><a href="#">Выпечка</a></li>
+            <li><a href="#">Десерты</a></li>
+
+        </ul>
+    </div>
+    <!-- СЕТКА МЕНЮ (с ценой и ингредиентами текстом) -->
+    <div class="MainTextPhoto">
+        <p>Завтраки весь день</p>
+        <div class="Main_menu" id="breakfast">
+            <!-- Товар 1 - Омлет с сыром и авокадо -->
+            <div class="menu1">
+
+                <img src="{%static 'coffee_app/img/завтрак 1.jpg'%}" alt="Омлет с сыром и авокадо">
+                <div class="item-title">Омлет с сыром и авокадо</div>
+                <div class="price">650 ₽</div>
+                <div class="composition">Ингредиенты: яйца куриные, сыр, авокадо, зелень.</div>
+                <div class="deliver_button">
+                    <button class="buy-btn">В корзину</button>
+                    <div class="quantity">
+                        <button class="quantity__btn quantity__btn--minus" type="button">-</button>
+                        <input class="quantity__input" type="text" value="1" readonly>
+                        <button class="quantity__btn quantity__btn--plus" type="button">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Товар 2 - Тост с авокадо -->
+            <div class="menu1">
+                <img src="{%static 'coffee_app/img/завтрак 2.jpg'%}" alt="Тост с авокадо">
+                <div class="item-title">Тост с авокадо</div>
+                <div class="price">480 ₽</div>
+                <div class="composition">Ингредиенты: хлеб, авокадо, яйцо пашот.</div>
+                <div class="deliver_button">
+                    <button class="buy-btn">В корзину</button>
+                    <div class="quantity">
+                        <button class="quantity__btn quantity__btn--minus" type="button">-</button>
+                        <input class="quantity__input" type="text" value="1" readonly>
+                        <button class="quantity__btn quantity__btn--plus" type="button">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Товар 3 - Скрэмбл -->
+            <div class="menu1">
+                <img src="{%static 'coffee_app/img/завтрак 3.jpg'%}" alt="Скрэмбл">
+                <div class="item-title">Скрэмбл с авокадо</div>
+                <div class="price">430 ₽</div>
+                <div class="composition">Ингредиенты: скрэмбл с авокадо, беконом, шпинатом, томатами и маринованными
+                    огурцами.</div>
+                <div class="deliver_button">
+                    <button class="buy-btn">В корзину</button>
+                    <div class="quantity">
+                        <button class="quantity__btn quantity__btn--minus" type="button">-</button>
+                        <input class="quantity__input" type="text" value="1" readonly>
+                        <button class="quantity__btn quantity__btn--plus" type="button">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Товар 4 - Завтрак с яичницей -->
+            <div class="menu1">
+                <img src="{%static 'coffee_app/img/завтрак 4.jpg'%}" alt="Завтрак с яичницей">
+                <div class="item-title">Завтрак с яичницей</div>
+                <div class="price">510 ₽</div>
+                <div class="composition">Ингредиенты: яйцо, сосиска, тосты с сыром, салат с помидорами черри и ягодами.
+                </div>
+                <div class="deliver_button">
+                    <button class="buy-btn">В корзину</button>
+                    <div class="quantity">
+                        <button class="quantity__btn quantity__btn--minus" type="button">-</button>
+                        <input class="quantity__input" type="text" value="1" readonly>
+                        <button class="quantity__btn quantity__btn--plus" type="button">+</button>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="menu1">
+                <img src="{%static 'coffee_app/img/завтрак 5.jpg'%}" alt="Завтрак с яйцом пашот">
+                <div class="item-title">Завтрак с яйцом пашот</div>
+                <div class="price">370 ₽</div>
+                <div class="composition">Ингредиенты: два жареных тоста с яйцом пашот, шпинатом и свежемолотым черным
+                    перцем.</div>
+                <div class="deliver_button">
+                    <button class="buy-btn">В корзину</button>
+                    <div class="quantity">
+                        <button class="quantity__btn quantity__btn--minus" type="button">-</button>
+                        <input class="quantity__input" type="text" value="1" readonly>
+                        <button class="quantity__btn quantity__btn--plus" type="button">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Товар 6 - Круассан с ветчиной и сыром -->
+            <div class="menu1">
+                <img src="{%static 'coffee_app/img/круассан2.jpg'%}" alt="Круассан с ветчиной и сыром">
+                <div class="item-title">Круассан с ветчиной и сыром</div>
+                <div class="price">530 ₽</div>
+                <div class="composition">Ингредиенты: круассан, сыр, ветчина.</div>
+                <div class="deliver_button">
+                    <button class="buy-btn">В корзину</button>
+                    <div class="quantity">
+                        <button class="quantity__btn quantity__btn--minus" type="button">-</button>
+                        <input class="quantity__input" type="text" value="1" readonly>
+                        <button class="quantity__btn quantity__btn--plus" type="button">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Товар 7 - Круассан с лососем -->
+            <div class="menu1">
+                <img src="{%static 'coffee_app/img/круассан.jpg'%}" alt="Круассан с лососем">
+                <div class="item-title">Круассан с лососем</div>
+                <div class="price">610 ₽</div>
+                <div class="composition">Ингредиенты: круассан, копчёный лосось, огурец, листья салата.</div>
+                <div class="deliver_button">
+                    <button class="buy-btn">В корзину</button>
+                    <div class="quantity">
+                        <button class="quantity__btn quantity__btn--minus" type="button">-</button>
+                        <input class="quantity__input" type="text" value="1" readonly>
+                        <button class="quantity__btn quantity__btn--plus" type="button">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Товар 8 - Шакшука -->
+            <div class="menu1">
+                <img src="{%static 'coffee_app/img/шакшука.jpg'%}" alt="Шакшука">
+                <div class="item-title">Шакшука</div>
+                <div class="price">440 ₽</div>
+                <div class="composition">Ингредиенты: яйцо, протёртые томаты, сладкий перец, лук, чеснок, паприка,
+                    зелень.</div>
+                <div class="deliver_button">
+                    <button class="buy-btn">В корзину</button>
+                    <div class="quantity">
+                        <button class="quantity__btn quantity__btn--minus" type="button">-</button>
+                        <input class="quantity__input" type="text" value="1" readonly>
+                        <button class="quantity__btn quantity__btn--plus" type="button">+</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Блинчики / Сырники-->
+    <hr class="hrclass">
+    <div class="MainTextPhoto_pancake_and_cheesecake">
+        <p>Блинчики / Сырники</p>
+        <div class="Main_menu_pancake_and_cheesecake">
+
+            <!-- Товар 1 - Сырники с голубикой -->
+            <div class="menu1_pancake_and_cheesecake">
+                <img src="{%static 'coffee_app/img/Сырники 1.jpg'%}" alt="Сырники с голубикой">
+                <div class="item-title">Сырники с голубикой</div>
+                <div class="price">550 ₽</div>
+                <div class="composition">Ингредиенты: со сгущённым молоком, украшены голубикой. 3 шт. / 170 г.</div>
+                <div class="deliver_button2">
+                    <button class="buy-btn2">В корзину</button>
+                    <div class="quantity2">
+                        <button class="quantity__btn2 quantity__btn--minus" type="button">-</button>
+                        <input class="quantity__input2" type="text" value="1" readonly>
+                        <button class="quantity__btn2 quantity__btn--plus" type="button">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Товар 2 - Сырники со смородиной -->
+            <div class="menu1_pancake_and_cheesecake">
+                <img src="{%static 'coffee_app/img/сырники 2.jpg'%}" alt="Сырники со смородиной">
+                <div class="item-title">Сырники со смородиной</div>
+                <div class="price">470 ₽</div>
+                <div class="composition">Ингредиенты: со смородиновым джемом, украшены смородиной. 3 шт. / 170 г.</div>
+                <div class="deliver_button2">
+                    <button class="buy-btn2">В корзину</button>
+                    <div class="quantity2">
+                        <button class="quantity__btn2 quantity__btn--minus" type="button">-</button>
+                        <input class="quantity__input2" type="text" value="1" readonly>
+                        <button class="quantity__btn2 quantity__btn--plus" type="button">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Товар 3 - Сырники с шоколадом и орехом -->
+            <div class="menu1_pancake_and_cheesecake">
+                <img src="{%static 'coffee_app/img/Сырники 3.jpg'%}" alt="Сырники с шоколадом и орехом">
+                <div class="item-title">Сырники с шоколадом и орехом</div>
+                <div class="price">510 ₽</div>
+                <div class="composition">Ингредиенты: с шоколадным соусом, посыпаны грецким орехом. 4 шт. / 230 г.</div>
+                <div class="deliver_button2">
+                    <button class="buy-btn2">В корзину</button>
+                    <div class="quantity2">
+                        <button class="quantity__btn2 quantity__btn--minus" type="button">-</button>
+                        <input class="quantity__input2" type="text" value="1" readonly>
+                        <button class="quantity__btn2 quantity__btn--plus" type="button">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Товар 4 - Сырники с бананом -->
+            <div class="menu1_pancake_and_cheesecake">
+                <img src="{%static 'coffee_app/img/Сырники 4.jpg'%}" alt="Сырники с бананом">
+                <div class="item-title">Сырники с бананом</div>
+                <div class="price">400 ₽</div>
+                <div class="composition">Ингредиенты: со сгущённым молоком, украшены бананом. 3 шт. / 170 г.</div>
+                <div class="deliver_button2">
+                    <button class="buy-btn2">В корзину</button>
+                    <div class="quantity2">
+                        <button class="quantity__btn2 quantity__btn--minus" type="button">-</button>
+                        <input class="quantity__input2" type="text" value="1" readonly>
+                        <button class="quantity__btn2 quantity__btn--plus" type="button">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Товар 5 - Блинчики с персиковым джемом -->
+            <div class="menu1_pancake_and_cheesecake">
+                <img src="{%static 'coffee_app/img/блины1.jpg'%}" alt="Блинчики с персиковым джемом">
+                <div class="item-title">Блинчики с персиковым джемом</div>
+                <div class="price">360 ₽</div>
+                <div class="composition">Персиковый джем, украшены бананом. 3 шт. / 170 г.</div>
+                <div class="deliver_button2">
+                    <button class="buy-btn2">В корзину</button>
+                    <div class="quantity2">
+                        <button class="quantity__btn2 quantity__btn--minus" type="button">-</button>
+                        <input class="quantity__input2" type="text" value="1" readonly>
+                        <button class="quantity__btn2 quantity__btn--plus" type="button">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Товар 6 - Блинчики с шоколадом -->
+            <div class="menu1_pancake_and_cheesecake">
+                <img src="{%static 'coffee_app/img/Блины2.jpg'%}" alt="Блинчики с шоколадом">
+                <div class="item-title">Блинчики с шоколадом</div>
+                <div class="price">340 ₽</div>
+                <div class="composition">Шоколадный соус, банан, сахарная пудра. 3 шт. / 170 г.</div>
+                <div class="deliver_button2">
+                    <button class="buy-btn2">В корзину</button>
+                    <div class="quantity2">
+                        <button class="quantity__btn2 quantity__btn--minus" type="button">-</button>
+                        <input class="quantity__input2" type="text" value="1" readonly>
+                        <button class="quantity__btn2 quantity__btn--plus" type="button">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Товар 7 - Блинчики с бананом и клубникой -->
+            <div class="menu1_pancake_and_cheesecake">
+                <img src="{%static 'coffee_app/img/Блины3.jpg'%}" alt="Блинчики с бананом и клубникой">
+                <div class="item-title">Блинчики с бананом и клубникой</div>
+                <div class="price">440 ₽</div>
+                <div class="composition">Банан, клубника. 3 шт. / 170 г.</div>
+                <div class="deliver_button2">
+                    <button class="buy-btn2">В корзину</button>
+                    <div class="quantity2">
+                        <button class="quantity__btn2 quantity__btn--minus" type="button">-</button>
+                        <input class="quantity__input2" type="text" value="1" readonly>
+                        <button class="quantity__btn2 quantity__btn--plus" type="button">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Товар 8 - Блинчики со сгущёнкой -->
+            <div class="menu1_pancake_and_cheesecake">
+                <img src="{%static 'coffee_app/img/блины4.jpg'%}" alt="Блинчики со сгущёнкой">
+                <div class="item-title">Блинчики со сгущёнкой</div>
+                <div class="price">330 ₽</div>
+                <div class="composition">Сгущённое молоко. 3 шт. / 170 г.</div>
+                <div class="deliver_button2">
+                    <button class="buy-btn2">В корзину</button>
+                    <div class="quantity2">
+                        <button class="quantity__btn2 quantity__btn--minus" type="button">-</button>
+                        <input class="quantity__input2" type="text" value="1" readonly>
+                        <button class="quantity__btn2 quantity__btn--plus" type="button">+</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- Салаты-->
+    <hr class="hrclass">
+    <!-- СЕТКА МЕНЮ (с ценой и ингредиентами текстом) -->
+    <div class="MainTextPhoto">
+        <p>Салаты</p>
+        <div class="Main_menu">
+            <!-- Товар 1 - Греческий салат -->
+            <div class="menu1">
+                <img src="{%static 'coffee_app/img/Греческий.jpg'%}" alt="Греческий салат">
+                <div class="item-title">Греческий салат</div>
+                <div class="price">660 ₽</div>
+                <div class="composition">Ингредиенты: листья салата, огурцы, помидоры черри, болгарский перец, красный
+                    лук, сыр фета, маслины.</div>
+                <div class="deliver_button">
+                    <button class="buy-btn">В корзину</button>
+                    <div class="quantity">
+                        <button class="quantity__btn quantity__btn--minus" type="button">-</button>
+                        <input class="quantity__input" type="text" value="1" readonly>
+                        <button class="quantity__btn quantity__btn--plus" type="button">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Товар 2 - Оливье -->
+            <div class="menu1">
+                <img src="{%static 'coffee_app/img/салаты2.jpg'%}" alt="Оливье">
+                <div class="item-title">Оливье</div>
+                <div class="price">470 ₽</div>
+                <div class="composition">Ингредиенты: картофель, морковь, яйца, варёная колбаса, солёные огурцы,
+                    консервированный зелёный горошек, майонез.</div>
+                <div class="deliver_button">
+                    <button class="buy-btn">В корзину</button>
+                    <div class="quantity">
+                        <button class="quantity__btn quantity__btn--minus" type="button">-</button>
+                        <input class="quantity__input" type="text" value="1" readonly>
+                        <button class="quantity__btn quantity__btn--plus" type="button">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Товар 3 - Салат с хрустящими баклажанами -->
+            <div class="menu1">
+                <img src="{%static 'coffee_app/img/салаты4.jpg'%}" alt="Салат с баклажанами">
+                <div class="item-title">Салат с хрустящими баклажанами</div>
+                <div class="price">420 ₽</div>
+                <div class="composition">Ингредиенты: жареные баклажаны, спелые помидоры, зелёное масло, пряности,
+                    свежая зелень.</div>
+                <div class="deliver_button">
+                    <button class="buy-btn">В корзину</button>
+                    <div class="quantity">
+                        <button class="quantity__btn quantity__btn--minus" type="button">-</button>
+                        <input class="quantity__input" type="text" value="1" readonly>
+                        <button class="quantity__btn quantity__btn--plus" type="button">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Товар 4 - Цезарь с креветками -->
+            <div class="menu1">
+                <img src="{%static 'coffee_app/img/салаты5.jpg'%}" alt="Цезарь с креветками">
+                <div class="item-title">Цезарь с креветками</div>
+                <div class="price">510 ₽</div>
+                <div class="composition">Ингредиенты: креветки, листья салата, сухарики, пармезан, помидоры черри, соус
+                    цезарь.</div>
+                <div class="deliver_button">
+                    <button class="buy-btn">В корзину</button>
+                    <div class="quantity">
+                        <button class="quantity__btn quantity__btn--minus" type="button">-</button>
+                        <input class="quantity__input" type="text" value="1" readonly>
+                        <button class="quantity__btn quantity__btn--plus" type="button">+</button>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="menu1">
+                <img src="{%static 'coffee_app/img/цезарь с курицей.jpg'%}" alt="Цезарь с курицей">
+                <div class="item-title">Цезарь с курицей</div>
+                <div class="price">360 ₽</div>
+                <div class="composition">Ингредиенты: курица, листья салата, сухарики, пармезан, помидоры черри, соус
+                    цезарь.</div>
+                <div class="deliver_button">
+                    <button class="buy-btn">В корзину</button>
+                    <div class="quantity">
+                        <button class="quantity__btn quantity__btn--minus" type="button">-</button>
+                        <input class="quantity__input" type="text" value="1" readonly>
+                        <button class="quantity__btn quantity__btn--plus" type="button">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Товар 6 - Капрезе -->
+            <div class="menu1">
+                <img src="{%static 'coffee_app/img/капрезе.jpg'%}" alt="Капрезе">
+                <div class="item-title">Капрезе</div>
+                <div class="price">530 ₽</div>
+                <div class="composition">Ингредиенты: помидоры, моцарелла, базилик, оливковое масло.</div>
+                <div class="deliver_button">
+                    <button class="buy-btn">В корзину</button>
+                    <div class="quantity">
+                        <button class="quantity__btn quantity__btn--minus" type="button">-</button>
+                        <input class="quantity__input" type="text" value="1" readonly>
+                        <button class="quantity__btn quantity__btn--plus" type="button">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Товар 7 - Буратта с вялеными томатами -->
+            <div class="menu1">
+                <img src="{%static 'coffee_app/img/буратто.jpg'%}" alt="Буратта">
+                <div class="item-title">Буратта с вялеными томатами</div>
+                <div class="price">610 ₽</div>
+                <div class="composition">Ингредиенты: сыр буррата, помидоры, вяленые томаты, базилик, оливковое масло.
+                </div>
+                <div class="deliver_button">
+                    <button class="buy-btn">В корзину</button>
+                    <div class="quantity">
+                        <button class="quantity__btn quantity__btn--minus" type="button">-</button>
+                        <input class="quantity__input" type="text" value="1" readonly>
+                        <button class="quantity__btn quantity__btn--plus" type="button">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Товар 8 - Салат руккола с креветками и авокадо -->
+            <div class="menu1">
+                <img src="{%static 'coffee_app/img/руккола.jpg'%}" alt="Руккола с креветками">
+                <div class="item-title">Салат руккола с креветками и авокадо</div>
+                <div class="price">440 ₽</div>
+                <div class="composition">Ингредиенты: креветки, руккола, авокадо, укроп, помидоры черри, пармезан.</div>
+                <div class="deliver_button">
+                    <button class="buy-btn">В корзину</button>
+                    <div class="quantity">
+                        <button class="quantity__btn quantity__btn--minus" type="button">-</button>
+                        <input class="quantity__input" type="text" value="1" readonly>
+                        <button class="quantity__btn quantity__btn--plus" type="button">+</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Паста и Супы -->
+    <hr class="hrclass">
+    <div class="MainTextPhoto_pancake_and_cheesecake">
+        <p>Паста / Супы</p>
+        <div class="Main_menu_pancake_and_cheesecake">
+
+            <!-- Товар 1 - Паста карбонара -->
+            <div class="menu1_pancake_and_cheesecake">
+                <img src="{%static 'coffee_app/img/спагетти_карбонара.jpg'%}" alt="Паста карбонара">
+                <div class="item-title">Паста карбонара</div>
+                <div class="price">550 ₽</div>
+                <div class="composition">Ингредиенты: спагетти, бекон, сыр, зелень.</div>
+                <div class="deliver_button2">
+                    <button class="buy-btn2">В корзину</button>
+                    <div class="quantity2">
+                        <button class="quantity__btn2 quantity__btn--minus" type="button">-</button>
+                        <input class="quantity__input2" type="text" value="1" readonly>
+                        <button class="quantity__btn2 quantity__btn--plus" type="button">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Товар 2 - Спагетти болоньезе -->
+            <div class="menu1_pancake_and_cheesecake">
+                <img src="{%static 'coffee_app/img/спагетти_болоньезе.jpg'%}" alt="Спагетти болоньезе">
+                <div class="item-title">Спагетти болоньезе</div>
+                <div class="price">470 ₽</div>
+                <div class="composition">Ингредиенты: лук, говяжий фарш, томаты, томатный соус, спагетти, пармезан.
+                </div>
+                <div class="deliver_button2">
+                    <button class="buy-btn2">В корзину</button>
+                    <div class="quantity2">
+                        <button class="quantity__btn2 quantity__btn--minus" type="button">-</button>
+                        <input class="quantity__input2" type="text" value="1" readonly>
+                        <button class="quantity__btn2 quantity__btn--plus" type="button">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Товар 3 - Паста с грибами -->
+            <div class="menu1_pancake_and_cheesecake">
+                <img src="{%static 'coffee_app/img/паста с грибами.jpg'%}" alt="Паста с грибами">
+                <div class="item-title">Паста с грибами</div>
+                <div class="price">500 ₽</div>
+                <div class="composition">Ингредиенты: спагетти, грибы, сыр, зелень.</div>
+                <div class="deliver_button2">
+                    <button class="buy-btn2">В корзину</button>
+                    <div class="quantity2">
+                        <button class="quantity__btn2 quantity__btn--minus" type="button">-</button>
+                        <input class="quantity__input2" type="text" value="1" readonly>
+                        <button class="quantity__btn2 quantity__btn--plus" type="button">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Товар 4 - Фузилли -->
+            <div class="menu1_pancake_and_cheesecake">
+                <img src="{%static 'coffee_app/img/фузилли.jpg'%}" alt="Фузилли">
+                <div class="item-title">Фузилли</div>
+                <div class="price">390 ₽</div>
+                <div class="composition">Ингредиенты: фузилли, помидоры черри, чеснок, сыр пармезан, зелень.</div>
+                <div class="deliver_button2">
+                    <button class="buy-btn2">В корзину</button>
+                    <div class="quantity2">
+                        <button class="quantity__btn2 quantity__btn--minus" type="button">-</button>
+                        <input class="quantity__input2" type="text" value="1" readonly>
+                        <button class="quantity__btn2 quantity__btn--plus" type="button">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Товар 5 - Борщ -->
+            <div class="menu1_pancake_and_cheesecake">
+                <img src="{%static 'coffee_app/img/борщ.jpg'%}" alt="Борщ">
+                <div class="item-title">Борщ</div>
+                <div class="price">360 ₽</div>
+                <div class="composition">Ингредиенты: говядина, лавровый лист, свёкла, картофель, морковь, лук, капуста,
+                    томатная паста, чеснок.<br>Подача: сметана, хлеб.</div>
+                <div class="deliver_button2">
+                    <button class="buy-btn2">В корзину</button>
+                    <div class="quantity2">
+                        <button class="quantity__btn2 quantity__btn--minus" type="button">-</button>
+                        <input class="quantity__input2" type="text" value="1" readonly>
+                        <button class="quantity__btn2 quantity__btn--plus" type="button">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Товар 6 - Грибной суп -->
+            <div class="menu1_pancake_and_cheesecake">
+                <img src="{%static 'coffee_app/img/грибной_суп.jpg'%}" alt="Грибной суп">
+                <div class="item-title">Грибной суп</div>
+                <div class="price">340 ₽</div>
+                <div class="composition">Ингредиенты: лук, чеснок, грибы, шпинат, кокосовое молоко, перец, петрушка.
+                </div>
+                <div class="deliver_button2">
+                    <button class="buy-btn2">В корзину</button>
+                    <div class="quantity2">
+                        <button class="quantity__btn2 quantity__btn--minus" type="button">-</button>
+                        <input class="quantity__input2" type="text" value="1" readonly>
+                        <button class="quantity__btn2 quantity__btn--plus" type="button">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Товар 7 - Чечевичный крем-суп -->
+            <div class="menu1_pancake_and_cheesecake">
+                <img src="{%static 'coffee_app/img/чечевичный_суп.jpg'%}" alt="Чечевичный суп">
+                <div class="item-title">Чечевичный крем-суп</div>
+                <div class="price">440 ₽</div>
+                <div class="composition">Ингредиенты: красная чечевица, морковь, лук, спелый помидор, томатная паста,
+                    чеснок, копчёная паприка.</div>
+                <div class="deliver_button2">
+                    <button class="buy-btn2">В корзину</button>
+                    <div class="quantity2">
+                        <button class="quantity__btn2 quantity__btn--minus" type="button">-</button>
+                        <input class="quantity__input2" type="text" value="1" readonly>
+                        <button class="quantity__btn2 quantity__btn--plus" type="button">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Товар 8 - Солянка -->
+            <div class="menu1_pancake_and_cheesecake">
+                <img src="{%static 'coffee_app/img/солянка.jpg'%}" alt="Солянка">
+                <div class="item-title">Солянка</div>
+                <div class="price">320 ₽</div>
+                <div class="composition">Ингредиенты: говядина, копчёности, лук, морковь, солёные огурцы, томатная
+                    паста, маслины, лимон, каперсы, чёрный перец, лавровый лист, сметана, зелень.</div>
+                <div class="deliver_button2">
+                    <button class="buy-btn2">В корзину</button>
+                    <div class="quantity2" data-counter>
+                        <button class="quantity__btn2 quantity__btn--minus" type="button">-</button>
+                        <input class="quantity__input2" type="text" value="1" readonly>
+                        <button class="quantity__btn2 quantity__btn--plus" type="button">+</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+     <hr class="hrclass">
+<div class="all_bron" id="bron">
+     {% if success_message %}
+        <h2>{{ success_message }}</h2>
+    {% endif %}
+    <div class="bron_text_section">
+        <h1>Забронируйте столик</h1>
+        <p>Уютный вечер в кругу семьи или романтический ужин — мы ждём вас!</p>
+    </div>
+    <div class="bron_stol">
+        <div class="bron_form_title">Бронирование стола</div>
+        <form class="bron_form" method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="{{form.date.id_for_label}}">Дата</label>
+                {{form.date}}
+                {{form.date.errors}}
+            </div>
+            <div class="form-group">
+                <label for="{{form.time.id_for_label}}">Время</label>
+                {{form.time}}
+                {{form.time.errors}}
+                <p>Режим работы с 8:00 до 22:00</p>
+            </div>
+            <div class="form-group">
+                <label for="{{form.number_of_guests.id_for_label}}">Количество гостей</label>
+                {{ form.number_of_guests }}
+                {{ form.number_of_guests.errors }}
+            </div>
+            <div class="form-group">
+                <label for="name">Ваше имя</label>
+                {{ form.name }}
+                {{ form.name.errors }}
+            </div>
+            <div class="form-group">
+                <label for="tel">Телефон</label>
+                {{ form.number }}
+                {{ form.number.errors }}
+
+            </div>
+            <button type="submit" class="btn btn--primary btn--large">Отправить заявку</button>
+        </form>
+    </div>
+</div>
+<!-- Акции -->
+<div class="promo-section" id="promo">
+    <div class="promo-header">
+        <h2>Наши акции</h2>
+        <p>Специальные предложения для наших гостей</p>
+    </div>
+    
+    <div class="promo-grid">
+        <!-- Акция 1 -->
+        <div class="promo-card">
+            <div class="promo-badge">-20%</div>
+            <h3>Счастливые часы</h3>
+            <p>Каждый день с 14:00 до 16:00 скидка 20% на все напитки</p>
+            <span class="promo-date">Действует до 31.12.2026</span>
+        </div>
+        
+
+        <!-- Акция 3 -->
+        <div class="promo-card">
+            <div class="promo-badge">2+1</div>
+
+            <h3>Третий кофе бесплатно</h3>
+            <p>При заказе двух любых напитков - третий в подарок</p>
+            <span class="promo-date">По понедельникам</span>
+        </div>
+        
+
+    </div>
+</div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const allCounters = document.querySelectorAll('.quantity, .quantity2');
+
+            allCounters.forEach(counter => {
+                const input = counter.querySelector('input');
+                const minusBtn = counter.querySelector('.quantity__btn--minus');
+                const plusBtn = counter.querySelector('.quantity__btn--plus');
+
+                if (minusBtn && input) {
+                    minusBtn.addEventListener('click', function () {
+                        let val = parseInt(input.value);
+                        if (val > 1) input.value = val - 1;
+                    });
+                }
+
+                if (plusBtn && input) {
+                    plusBtn.addEventListener('click', function () {
+                        let val = parseInt(input.value);
+                        input.value = val + 1;
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,295 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'coffee_app/css/styles.css' %}">
+    <title>Доставка - Кофе в моменте</title>
+    <style>
+        .delivery-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .delivery-container h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .delivery-container .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .menu-item {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        .menu-item:hover {
+            background: #f0f0f0;
+            border-color: #4CAF50;
+        }
+        .menu-item.selected {
+            background: #e8f5e9;
+            border-color: #4CAF50;
+        }
+        .menu-item .price {
+            color: #4CAF50;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .menu-item .name {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        /* Кнопки количества */
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border: none;
+            border-radius: 50%;
+            background: #4CAF50;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .quantity-btn:hover {
+            background: #45a049;
+        }
+        .quantity-btn.minus {
+            background: #f44336;
+        }
+        .quantity-btn.minus:hover {
+            background: #d32f2f;
+        }
+        .quantity-input {
+            width: 40px;
+            text-align: center;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .form-group .help-text {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn-submit:hover {
+            background: #45a049;
+        }
+        .success-message {
+            background: #4CAF50;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        .errorlist {
+            color: red;
+            list-style: none;
+            padding: 0;
+            margin: 5px 0;
+            font-size: 14px;
+        }
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #4CAF50;
+            text-decoration: none;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .order-summary {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="delivery-container">
+        <h1>🍕 Доставка</h1>
+        <p class="subtitle">Выберите блюда и оформите заказ с доставкой</p>
+
+        {% if success_message %}
+            <div class="success-message">
+                {{ success_message }}
+            </div>
+        {% endif %}
+
+        <!-- Меню -->
+        <h3>📋 Наше меню</h3>
+        <div class="menu-grid">
+            {% for item in menu_items %}
+                <div class="menu-item" data-name="{{ item.name }}" data-price="{{ item.price }}">
+                    <div class="name">{{ item.name }}</div>
+                    <div class="price">{{ item.price }} ₽</div>
+                    <div class="quantity-control">
+                        <button class="quantity-btn minus" onclick="changeQuantity(this, -1)">−</button>
+                        <input class="quantity-input" type="text" value="0" readonly>
+                        <button class="quantity-btn plus" onclick="changeQuantity(this, 1)">+</button>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- Форма заказа -->
+        <form method="POST" style="margin-top: 30px;" id="orderForm">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="{{ form.customer_name.id_for_label }}">Ваше имя</label>
+                {{ form.customer_name }}
+                {{ form.customer_name.errors }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.customer_phone.id_for_label }}">Телефон</label>
+                {{ form.customer_phone }}
+                {{ form.customer_phone.errors }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.customer_address.id_for_label }}">Адрес доставки</label>
+                {{ form.customer_address }}
+                {{ form.customer_address.errors }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.order_items.id_for_label }}">Состав заказа</label>
+                {{ form.order_items }}
+                <small class="help-text">Блюда добавляются автоматически при нажатии "+"</small>
+                {{ form.order_items.errors }}
+            </div>
+
+            <!-- Итоговая сумма -->
+            <div class="order-summary" id="orderSummary">
+                <strong>Итого: <span id="totalPrice">0</span> ₽</strong>
+            </div>
+
+            <button type="submit" class="btn-submit">✅ Оформить заказ</button>
+        </form>
+
+   <a href="/" class="back-link">← Вернуться на главную</a>
+    </div>
+
+    <script>
+        // Функция изменения количества
+        function changeQuantity(button, delta) {
+            const item = button.closest('.menu-item');
+            const input = item.querySelector('.quantity-input');
+            const name = item.dataset.name;
+            const price = parseInt(item.dataset.price);
+
+            let value = parseInt(input.value) + delta;
+            if (value < 0) value = 0;
+            input.value = value;
+
+            // Подсвечиваем выбранное
+            if (value > 0) {
+                item.classList.add('selected');
+            } else {
+                item.classList.remove('selected');
+            }
+
+            // Обновляем текст заказа
+            updateOrderText();
+        }
+
+        // Функция обновления текста заказа
+        function updateOrderText() {
+            const textarea = document.getElementById('id_order_items');
+            const items = document.querySelectorAll('.menu-item');
+            let orderText = '';
+            let total = 0;
+
+            items.forEach(item => {
+                const input = item.querySelector('.quantity-input');
+                const quantity = parseInt(input.value);
+                const name = item.dataset.name;
+                const price = parseInt(item.dataset.price);
+
+                if (quantity > 0) {
+                    orderText += `${name} x${quantity} = ${price * quantity}₽\n`;
+                    total += price * quantity;
+                }
+            });
+
+            textarea.value = orderText;
+            document.getElementById('totalPrice').textContent = total;
+        }
+
+        // Очищаем заказ при отправке, если он пустой
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            const textarea = document.getElementById('id_order_items');
+            if (!textarea.value.trim()) {
+                e.preventDefault();
+                alert('❌ Пожалуйста, выберите хотя бы одно блюдо!');
+            }
+        });
+    </script>
+</body>
+</html>
